@@ -48,3 +48,7 @@ purge the zone's cache: Caching → Configuration → Purge Everything.
 npx wrangler login
 ./website/deploy/deploy.sh
 ```
+
+## Discoverability
+
+`robots.txt` welcomes all crawlers (`Content-Signal: search=yes, ai-input=yes`) and points to `sitemap.xml`. `llms.txt` is a Markdown summary for AI agents. `index.html` also carries a canonical URL, Open Graph tags and JSON-LD structured data. All of this is added by `seo_patch.py`. The app renders client-side, so `index.html` also includes a `<noscript>` copy of the rendered page (`noscript.html`, made with `prerender_text.py` from a headless-Chrome DOM dump) for crawlers that don't run JavaScript.

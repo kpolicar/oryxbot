@@ -1,0 +1,21 @@
+# OryxBot
+
+> OryxBot was a scripting platform and autonomous navigation bot for the MMORPG Albion Online. It was discontinued in 2026; this is an archived copy of its landing page (formerly oryxbot.com). Downloads, accounts and subscriptions are no longer available.
+
+OryxBot ran off-box: it read the game's network packets on a separate machine or VM and moved the cursor over VNC, so nothing was injected into the game client. Users could run community scripts from a marketplace or write their own logic with a Python SDK. OryxBot Pilot was the standalone navigation product: pick a destination and it routes the character across the Royal Continents, avoiding dangerous zones and obstacles.
+
+## Pages
+
+- [Home](https://oryxbot.kpolicar.com/): platform overview, marketplace, Pilot, architecture
+- [Pilot](https://oryxbot.kpolicar.com/pilot): autonomous navigation product page
+- [Marketplace](https://oryxbot.kpolicar.com/marketplace): community scripts
+- [Docs](https://oryxbot.kpolicar.com/docs): developer documentation
+
+## Source
+
+- [Source code on GitHub](https://github.com/kpolicar/oryxbot): bot, game-data extractors and this website
+
+## Related
+
+- [RailRip](https://railrip.kpolicar.com/): anticheat-bypass-as-a-service built on the same off-box approach
+- [Inkybot](https://inkybot.kpolicar.com/): Dofus maging bot by the same author

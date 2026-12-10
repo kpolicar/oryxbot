@@ -15,6 +15,9 @@ if [ "${1:-}" = "--build" ]; then
   # No third-party services on the archive: cut Clerk off (banner, fonts and
   # analytics removal are already in apps/platform/index.html).
   python3 "$here/archive_patch.py" "$here/site" OryxBot https://github.com/kpolicar/oryxbot
+  # robots.txt, sitemap.xml, llms.txt, structured data and the <noscript> copy of
+  # the page (noscript.html; regenerate with prerender_text.py if content changes).
+  python3 "$here/seo_patch.py" "$here/site" oryxbot "$here/noscript.html"
 fi
 
 # Changed files only; --delete removes objects that are no longer in site/.
