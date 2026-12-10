@@ -4,7 +4,7 @@
 //
 //   node deploy-r2.mjs upload   <bucket> <dir> [--delete] [--changed]
 //        --delete   removes objects that are not in <dir>
-//        --changed  skips files whose size already matches the bucket (resume an interrupted upload)
+//        --changed  skips files whose content (MD5) already matches the bucket
 //   node deploy-r2.mjs download <bucket> <dir> [--from https://site]  # --from fetches files via the public site (no API rate limit)
 //   node deploy-r2.mjs list     <bucket>
 //
@@ -15,11 +15,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import crypto from 'node:crypto';
 
 const API = 'https://api.cloudflare.com/client/v4';
 const CONCURRENCY = Number(process.env.R2_CONCURRENCY || 16);
 // Cloudflare's API allows ~1200 requests per 5 minutes per user; stay under it.
-const MAX_PER_SEC = 3.5;
+const MAX_PER_SEC = Number(process.env.R2_RPS || 3.5);
 let nextSlot = 0;
 async function throttle() {
   const now = Date.now();
@@ -91,7 +92,7 @@ async function listAll(acct, bucket) {
   do {
     const q = new URLSearchParams({ per_page: '1000' }); if (cursor) q.set('cursor', cursor);
     const j = await api('GET', `/accounts/${acct}/r2/buckets/${bucket}/objects?${q}`);
-    out.push(...j.result.map((o) => ({ key: o.key, size: o.size })));
+    out.push(...j.result.map((o) => ({ key: o.key, size: o.size, etag: (o.etag || '').replace(/"/g, '') })));
     cursor = j.result_info && j.result_info.is_truncated ? j.result_info.cursor : '';
   } while (cursor);
   return out;
@@ -152,8 +153,14 @@ if (cmd === 'list') {
   const keys = walk(dir);
   let todo = keys;
   if (process.argv.includes('--changed')) {
-    const remote = new Map((await listAll(acct, bucket)).map((o) => [o.key, o.size]));
-    todo = keys.filter((k) => remote.get(k) !== fs.statSync(path.join(dir, ...k.split('/'))).size);
+    const remote = new Map((await listAll(acct, bucket)).map((o) => [o.key, o]));
+    const md5 = (k) => crypto.createHash('md5').update(fs.readFileSync(path.join(dir, ...k.split('/')))).digest('hex');
+    todo = keys.filter((k) => {
+      const r = remote.get(k);
+      if (!r) return true;
+      // R2's ETag is the MD5 of the content for single-part uploads; fall back to size.
+      return /^[0-9a-f]{32}$/.test(r.etag) ? r.etag !== md5(k) : r.size !== fs.statSync(path.join(dir, ...k.split('/'))).size;
+    });
   }
   console.log(`Uploading ${todo.length} of ${keys.length} files from ${dir} to ${bucket}`);
   await pool(todo, async (key) => {
