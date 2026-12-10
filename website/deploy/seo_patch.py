@@ -25,6 +25,7 @@ SITES = {
         'category': 'GameApplication',
         'os': 'Windows',
         'paths': ['/', '/pilot', '/marketplace', '/docs'],
+        'image': '/og-image.png',
         'llms': """# OryxBot
 
 > OryxBot was a scripting platform and autonomous navigation bot for the MMORPG Albion Online. It was discontinued in 2026; this is an archived copy of its landing page (formerly oryxbot.com). Downloads, accounts and subscriptions are no longer available.
@@ -55,6 +56,7 @@ OryxBot ran off-box: it read the game's network packets on a separate machine or
         'category': 'DeveloperApplication',
         'os': 'Linux, Windows',
         'paths': ['/', '/docs', '/tos', '/privacy', '/ru', '/ru/docs', '/ru/tos', '/ru/privacy'],
+        'image': '/og-image.png',
         'llms': """# RailRip
 
 > RailRip was an "anticheat bypass as a service" API for building game bots and automation that run server-side, outside the player's machine. It was discontinued in 2026; this is an archived copy of its landing page (formerly railrip.com). Downloads, accounts and subscriptions are no longer available.
@@ -84,6 +86,7 @@ The end user's machine runs only the game, a TightVNC server and a VPN tunnel; R
         'category': 'GameApplication',
         'os': 'Windows',
         'paths': ['/', '/fr/'],
+        'image': '/og-image.png',
         'llms': """# Inkybot
 
 > Inkybot was a Windows bot that automated rune "maging" (re-rolling item stats) in the MMORPG Dofus. It ran from 2020 to 2026 and was discontinued; this is an archived copy of its homepage (formerly inkybot.me), in English and French. Downloads, accounts and subscriptions are no longer available.
@@ -139,6 +142,12 @@ def patch(path, canonical):
                       ('og:url', canonical), ('og:site_name', c['name'])):
         if f'"{prop}"' not in s and val:
             head.append(f'<meta property="{prop}" content="{html.escape(val)}" />')
+    if c.get('image'):
+        # Link-preview image (the same logo banners as on LinkedIn); replaces any older one.
+        img = base + c['image']
+        s = re.sub(r'\s*<meta (property|name)="(og:image|twitter:image)" content="[^"]*" ?/?>', '', s)
+        head.append(f'<meta property="og:image" content="{img}" />')
+        head.append(f'<meta name="twitter:image" content="{img}" />')
     if 'name="twitter:card"' not in s:
         head.append('<meta name="twitter:card" content="summary" />')
     ld = {
