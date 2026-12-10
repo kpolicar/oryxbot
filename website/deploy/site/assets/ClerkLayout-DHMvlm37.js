@@ -1,0 +1,1 @@
+import{j as r}from"./vendor-motion-D8JxYVdA.js";import{C as e}from"./vendor-clerk-Y1FvohSm.js";import{O as t}from"./vendor-react-zsLGlbLV.js";const o="pk_live_Y2xlcmsub3J5eGJvdC5jb20k";function m(){return r.jsx(e,{publishableKey:o,children:r.jsx(t,{})})}export{m as default};

@@ -147,13 +147,13 @@ export function ArchitectureSection() {
                         {/* Powered By Link */}
                         <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-6 z-20">
                             <a
-                                href="https://railrip.com"
+                                href="https://railrip.kpolicar.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bg-surface/80 border border-border-subtle hover:border-accent-gold/40 backdrop-blur-md transition-all duration-300 shadow-lg"
                             >
                                 <span className="text-[10px] text-text-muted group-hover:text-text-primary transition-colors">Powered by</span>
-                                <span className="text-[10px] sm:text-xs font-semibold text-gradient-gold">railrip.com</span>
+                                <span className="text-[10px] sm:text-xs font-semibold text-gradient-gold">railrip.kpolicar.com</span>
                             </a>
                         </div>
                     </div>
