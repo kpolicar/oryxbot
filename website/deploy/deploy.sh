@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish the OryxBot landing page to the R2 bucket "oryxbot", served at
+# Publish the archived OryxBot landing page to the R2 bucket "oryxbot", served at
 # https://oryxbot.kpolicar.com.
 #
 #   npx wrangler login                 # once (or export CLOUDFLARE_API_TOKEN with R2 edit rights)
@@ -11,7 +11,10 @@ here="$(cd "$(dirname "$0")" && pwd)"
 if [ "${1:-}" = "--build" ]; then
   (cd "$here/.." && pnpm install && pnpm build:platform)
   rm -rf "$here/site"
-  cp -R "$here/../apps/platform/dist" "$here/site"   # Vite copies public/ (incl. map/) into dist/
+  cp -R "$here/../apps/platform/dist" "$here/site"   # Vite copies public/ (map/, fonts/) into dist/
+  # No third-party services on the archive: cut Clerk off (banner, fonts and
+  # analytics removal are already in apps/platform/index.html).
+  python3 "$here/archive_patch.py" "$here/site" OryxBot https://github.com/kpolicar/oryxbot
 fi
 
 # Changed files only; --delete removes objects that are no longer in site/.
