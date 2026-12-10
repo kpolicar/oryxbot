@@ -1,0 +1,6 @@
+import{j as e,m as t}from"./vendor-motion-D8JxYVdA.js";import{r as s}from"./vendor-react-zsLGlbLV.js";import{c as i,t as a}from"./index-CFdG4oGb.js";/**
+ * @license lucide-react v0.474.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const c=[["path",{d:"M21.801 10A10 10 0 1 1 17 3.335",key:"yps3ct"}],["path",{d:"m9 11 3 3L22 4",key:"1pflzl"}]],r=i("CircleCheckBig",c);function m(){return s.useEffect(()=>{a()},[]),e.jsx("div",{className:"min-h-screen pt-24 pb-16 px-6 flex items-center justify-center",children:e.jsxs(t.div,{className:"max-w-md w-full text-center",initial:{opacity:0,scale:.95},animate:{opacity:1,scale:1},transition:{duration:.5},children:[e.jsx("div",{className:"mx-auto w-16 h-16 rounded-full bg-accent-gold/10 flex items-center justify-center mb-6",children:e.jsx(r,{size:32,className:"text-accent-gold"})}),e.jsx("h1",{className:"text-2xl font-bold text-text-primary mb-3",children:"You're on the list!"}),e.jsx("p",{className:"text-text-secondary leading-relaxed mb-6",children:"Your request to join OryxBot has been submitted for review. We're currently selective about who gets access — we'll notify you by email once your application is approved."})]})})}export{m as default};
